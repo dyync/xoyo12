@@ -2130,12 +2130,12 @@ def create_app():
         with gr.Tabs() as fun_tabs:
             with gr.TabItem("Text", id=0):
                 with gr.Row() as vllm_prompt_output:
-                    output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=True)
+                    output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=False)
                 with gr.Row() as vllm_prompt:
                     prompt_btn = gr.Button("PROMPT")
                 with gr.Row(visible=True) as row_vllm_prompt:
                     with gr.Column(scale=1):
-                        with gr.Accordion(("Prompt Parameters"), open=True, visible=True) as acc_prompt:
+                        with gr.Accordion(("Settings"), open=True, visible=True) as acc_prompt:
 
                             llm_prompt_components = PromptComponents(
                                 vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
@@ -2148,8 +2148,7 @@ def create_app():
                             testtext = gr.Textbox(placeholder="testplaceholder", value="testvalue", show_label=False, autofocus=True)
                             with gr.Row():
                                 vllmsprompt=gr.Radio(["vLLM1", "vLLM2", "Create New"], value="vLLM1", show_label=False, info="Select a vLLM or create a new one. Where?") 
-                
-                    with gr.Column(scale=1):
+
 
         
         
