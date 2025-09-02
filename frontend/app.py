@@ -1901,7 +1901,7 @@ def create_app():
              
         
 
-        with gr.Tabs() as tabs:
+        with gr.Tabs(visible=False) as tabs:
             with gr.TabItem("Select", id=0):
                 with gr.Row(visible=True) as row_select:
                     with gr.Column(scale=4):
@@ -2027,9 +2027,9 @@ def create_app():
                                 vllmcontainer=gr.Textbox(value="container_vllm_xoo", label="vllmcontainer", info=f"Select a container name which is running vLLM"),
                                 # vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
                                 port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),
-                                image=gr.Textbox(value="xoo4foo/zzvllm50:latest", label="image", info=f"Dockerhub vLLM image"),
+                                image=gr.Textbox(value="xoo4foo/zzvllm52:latest", label="image", info=f"Dockerhub vLLM image"),
                                                                                 
-                                max_model_len=gr.Slider(1024, 8192, step=1024, value=2050, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
+                                max_model_len=gr.Slider(1024, 8192, step=1024, value=4096, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
                                 tensor_parallel_size=gr.Number(1, 8, value=2, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
                                 gpu_memory_utilization=gr.Slider(0.2, 0.99, value=0.87, label="gpu_memory_utilization", info=f"The fraction of GPU memory to be used for the model executor, which can range from 0 to 1.")
                             )
@@ -2053,8 +2053,8 @@ def create_app():
                                 
                                 port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),                        
                                 
-                                max_model_len=gr.Slider(1024, 8192, step=1024, value=1024, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
-                                tensor_parallel_size=gr.Number(1, 8, value=1, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
+                                max_model_len=gr.Slider(1024, 8192, step=1024, value=2048, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
+                                tensor_parallel_size=gr.Number(1, 8, value=2, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
                                 gpu_memory_utilization=gr.Slider(0.2, 0.99, value=0.87, label="gpu_memory_utilization", info=f"The fraction of GPU memory to be used for the model executor, which can range from 0 to 1.")
                             )
                 
@@ -2775,11 +2775,7 @@ def create_app():
 
 
 
-        btn_load.click(
-            lambda: gr.update(value="Deploying huuh"),
-            None,
-            output_deploy
-        ).then(
+        btn_load.then(
             llm_load,
             vllm_load_components.to_list(),
             [output_deploy]
@@ -2853,6 +2849,10 @@ if __name__ == "__main__":
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] @@@@ START DOCKER OK!')
 
         app = create_app()
+        print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] @@@@ START VLLM XOO ...')
+        res_llm_startup = llm_load(*vllm_load_components.to_list())
+        print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] @@@@ VLLM START RES: {res_llm_startup} ...')
+
         app.launch(server_name=f'{os.getenv("FRONTEND_IP")}', server_port=int(os.getenv("FRONTEND_PORT")))
     else:
         print(f'Failed to start application due to backend container not being online.')
